@@ -1,7 +1,106 @@
 ---
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: home
-author_profile: true
+layout: splash
 ---
+<style>
+.hm{--navy:#0b1530;--blue:#1b6fc2;--ink:#22303f;--soft:#5b6b7c;--line:#dde5ee;color:var(--ink);font-size:1rem;line-height:1.6}
+.hm *{box-sizing:border-box}
+.hm h1,.hm h2,.hm h3,.hm p{margin:0;padding:0;border:0}
+.hm a{text-decoration:none}
+.hm a:focus-visible{outline:3px solid #ffb638;outline-offset:3px}
+.hm-hero{display:flex;align-items:center;gap:2.5rem;margin-top:1.8rem;padding:3rem;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--navy),#14467f)}
+.hm-hero img{width:170px;height:170px;flex:none;border-radius:50%;border:4px solid #ffb638;object-fit:cover}
+.hm-hero h1{font-size:2.3rem;line-height:1.15;color:#fff}
+.hm-hero p{margin:.9rem 0 1.4rem;max-width:40em;color:#d7e4f5;font-size:1.05rem}
+.hm-btn{display:inline-block;margin:0 .6rem .6rem 0;padding:.6rem 1.2rem;border-radius:8px;font-weight:700;font-size:.95rem;border:2px solid #ffb638}
+.hm a.hm-btn,.hm a.hm-btn:visited{color:#fff}
+.hm a.hm-main,.hm a.hm-main:visited{background:#ffb638;color:var(--navy)}
+.hm-head{display:flex;justify-content:space-between;align-items:baseline;margin:2.8rem 0 1rem}
+.hm-head h2{font-size:1.45rem}
+.hm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.hm-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;transition:transform .15s,box-shadow .15s}
+.hm-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,21,48,.14)}
+.hm a.hm-card,.hm a.hm-card:visited{color:var(--ink)}
+.hm-pic{display:flex;align-items:center;justify-content:center;height:180px;background:linear-gradient(135deg,#14305c,#1b6fc2);color:#fff;font-weight:700;font-size:1.3rem}
+.hm-pic img{width:100%;height:100%;padding:.8rem;background:#fff;border-bottom:1px solid var(--line);object-fit:contain}
+.hm-body{padding:1.2rem 1.3rem 1.4rem}
+.hm-body h3{font-size:1.12rem;line-height:1.35}
+.hm-meta{font-size:.82rem;color:var(--soft)}
+.hm-body p{margin-top:.5rem;font-size:.93rem;color:var(--soft)}
+.hm-more{display:inline-block;margin-top:.8rem;color:var(--blue);font-weight:700;font-size:.93rem}
+.hm-top{flex-direction:row;align-items:stretch}
+.hm-top .hm-pic{flex:0 0 55%;height:auto;min-height:250px;background:var(--navy)}
+.hm-top .hm-pic img{padding:0;border:0;background:var(--navy)}
+.hm-top .hm-body{align-self:center;padding:1.6rem}
+.hm-top h3{font-size:1.4rem}
+.hm-chips a{display:inline-block;margin:0 .5rem .6rem 0;padding:.4rem 1rem;border-radius:99px;background:#eaf2fb;color:#14467f;font-size:.93rem;font-weight:600}
+.hm-chips a:hover{background:#d3e5f8}
+.hm-next{margin-top:2.8rem;padding:1.6rem 1.8rem;border-left:5px solid #ffb638;border-radius:8px;background:#f4f8fc}
+.hm-next h2{font-size:1.2rem}
+.hm-next p{margin-top:.4rem}
+.hm+.pagination,.hm-pages{margin-top:2.5rem}
+@media(max-width:700px){
+.hm-hero{flex-direction:column;align-items:flex-start;gap:1.3rem;padding:1.8rem}
+.hm-hero img{width:104px;height:104px}
+.hm-hero h1{font-size:1.75rem}
+.hm-grid{grid-template-columns:minmax(0,1fr)}
+.hm-top{flex-direction:column}
+.hm-top .hm-pic{flex:none;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.hm-card{transition:none}.hm-card:hover{transform:none}}
+</style>
+
+<div class="hm">
+{% if paginator.page == 1 %}
+<div class="hm-hero">
+  <img src="{{ site.author.avatar | relative_url }}" alt="Troy Ault">
+  <div>
+    <h1>Automate Azure, one day at a time</h1>
+    <p>Hi, I'm Troy. I build infrastructure as code, then share what worked, what didn't, and the code so you can try it yourself. You'll find Terraform, Azure and Kubernetes here, and soon AI agents too.</p>
+    <a class="hm-btn hm-main" href="{{ site.posts.first.url | relative_url }}">Read the latest post</a><a class="hm-btn" href="https://github.com/{{ site.github_username }}">Get the code on GitHub</a>
+  </div>
+</div>
+{% endif %}
+
+{% for post in paginator.posts %}
+{% assign text = post.excerpt | strip_html | strip %}
+{% if text.size < 40 %}{% assign text = post.content | strip_html %}{% endif %}
+{% assign words = text | split: " " %}
+{% assign text = words | join: " " %}
+{% if words[0] contains "/" %}{% assign text = text | remove_first: words[0] | strip %}{% endif %}
+{% if words[2] == "AM" or words[2] == "PM" %}{% assign text = text | remove_first: words[1] | strip | remove_first: words[2] | strip %}{% endif %}
+{% assign pic = "" %}
+{% assign parts = post.content | split: '<img src="' %}
+{% if parts.size > 1 %}{% assign pic = parts[1] | split: '"' | first %}{% endif %}
+{% assign top = false %}
+{% if paginator.page == 1 and forloop.first %}{% assign top = true %}{% endif %}
+{% if top %}
+<div class="hm-head"><h2>Latest post</h2></div>
+{% elsif forloop.index == 2 and paginator.page == 1 %}
+<div class="hm-head"><h2>More to explore</h2><a class="hm-more" href="{{ '/posts/' | relative_url }}">All posts</a></div>
+<div class="hm-grid">
+{% elsif forloop.first %}
+<div class="hm-head"><h1>Posts, page {{ paginator.page }} of {{ paginator.total_pages }}</h1></div>
+<div class="hm-grid">
+{% endif %}
+<a class="hm-card{% if top %} hm-top{% endif %}" href="{{ post.url | relative_url }}">
+  <div class="hm-pic">{% if pic != "" %}<img src="{{ pic }}" alt="">{% else %}{{ post.tags | first | default: "Automation" }}{% endif %}</div>
+  <div class="hm-body">
+    <div class="hm-meta">{{ post.date | date: "%B %-d, %Y" }}</div>
+    <h3>{{ post.title }}</h3>
+    <p>{{ text | truncatewords: 26 }}</p>
+    <span class="hm-more">Read more</span>
+  </div>
+</a>
+{% if forloop.last and top == false %}</div>{% endif %}
+{% endfor %}
+
+{% if paginator.page == 1 %}
+<div class="hm-head"><h2>Browse by topic</h2></div>
+<div class="hm-chips"><a href="/tags/#terraform">Terraform</a><a href="/tags/#azure">Azure</a><a href="/tags/#aks">AKS</a><a href="/tags/#api-management">API Management</a><a href="/tags/#private-link">Private Link</a><a href="/tags/#key-vault">Key Vault</a><a href="/tags/#sql-server">SQL Server</a><a href="/tags/#powershell">PowerShell</a><a href="/tags/#dsc">DSC</a></div>
+<div class="hm-next">
+  <h2>Coming next: the lab behind the builds</h2>
+  <p>I'll be publishing my on-premises lab: Kubernetes, MCP servers, the agent platform, skills and agents. <a class="hm-more" href="{{ '/feed.xml' | relative_url }}">Follow the RSS feed</a></p>
+</div>
+{% endif %}
+</div>
+<div class="hm-pages">{% include paginator.html %}</div>
