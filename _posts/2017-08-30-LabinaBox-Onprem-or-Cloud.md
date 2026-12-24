@@ -1,5 +1,5 @@
 ---
-title: "Enabling Auditing and Diagnostics on Azure SQL with PowerShell"
+title: "LabInaBox: On-Premises or in the Cloud"
 date: 2017-08-30T14:48:12-04:00
 categories:
   - blog
