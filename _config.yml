@@ -58,7 +58,7 @@ plugins:
 
 author:
   name   : "Troy Ault"
-  avatar : "/assets/images/MyPortfolioimage.png"
+  avatar : "/assets/images/troy-ault.jpg"
   bio    : "Automation one day at a time!"
   links:
     - label: "troyault.com"
