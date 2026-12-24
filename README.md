@@ -1,4 +1,4 @@
 # Infrastructure as Code
-## Automation One Step At A Time
+## Automation one day at a time!
 
-Below you will find links to all of my blog posts.
+Read the blog at [blog.aziac.net](https://blog.aziac.net/), or browse [all posts](https://blog.aziac.net/posts/).
