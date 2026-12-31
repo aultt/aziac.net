@@ -2,6 +2,9 @@
 title: "Introducing LabInaBox"
 date: 2016-11-22T09:56:58-04:00
 excerpt: "Need a sandbox lab in a hurry? LabInaBox is a set of configurations and scripts for quickly building a lab to test DSC and more."
+header:
+  og_image: /assets/images/post-labinabox-intro.jpg
+  og_image_alt: "Servers and a database coming out of an open box"
 categories:
   - blog
 tags:

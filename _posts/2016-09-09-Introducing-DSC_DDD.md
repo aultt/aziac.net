@@ -2,6 +2,9 @@
 title: "Introducing DSC Data Driven Deployment"
 date: 2016-09-09T03:37:20-04:00
 excerpt: "An open source, data driven way to deploy and manage SQL Server configurations at scale with PowerShell DSC and a SQL database."
+header:
+  og_image: /assets/images/post-data-driven.jpg
+  og_image_alt: "One database sending configuration to three servers"
 categories:
   - blog
 tags:

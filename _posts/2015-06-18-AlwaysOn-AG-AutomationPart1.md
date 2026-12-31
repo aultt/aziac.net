@@ -2,6 +2,9 @@
 title: "AlwaysOn Availability Group Automation Part 1"
 date: 2015-06-18T15:34:30-04:00
 excerpt: "Create several SQL Server AlwaysOn availability groups at once with my NewCustomAG PowerShell module and a short, repeatable script."
+header:
+  og_image: /assets/images/post-ag-create.jpg
+  og_image_alt: "A PowerShell script creating three availability groups"
 categories:
   - blog
 tags:

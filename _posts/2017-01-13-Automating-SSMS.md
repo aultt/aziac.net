@@ -2,6 +2,9 @@
 title: "Automating the installation of SSMS with DSC"
 date: 2017-01-13T08:40:20-04:00
 excerpt: "SQL Server 2016 no longer includes SSMS. Here is a simple DSC configuration that automates the installation with the Package resource."
+header:
+  og_image: /assets/images/post-ssms-install.jpg
+  og_image_alt: "An automated database tool installation on a monitor"
 categories:
   - blog
 tags:

@@ -19,6 +19,7 @@
 .hm a.hm-card,.hm a.hm-card:visited{color:var(--ink)}
 .hm-pic{display:flex;align-items:center;justify-content:center;height:180px;background:linear-gradient(135deg,#14305c,#1b6fc2);color:#fff;font-weight:700;font-size:1.3rem}
 .hm-pic img{width:100%;height:100%;padding:.8rem;background:#fff;border-bottom:1px solid var(--line);object-fit:contain}
+.hm-fill img{padding:0;object-fit:cover}
 .hm-body{padding:1.2rem 1.3rem 1.4rem}
 .hm-body h3{font-size:1.12rem;line-height:1.35}
 .hm-meta{font-size:.82rem;color:var(--soft)}

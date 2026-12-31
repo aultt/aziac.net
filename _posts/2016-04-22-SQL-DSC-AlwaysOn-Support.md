@@ -2,6 +2,9 @@
 title: "SQL DSC AlwaysOn Support"
 date: 2016-04-22T00:00:20-04:00
 excerpt: "A walk through DSCClusterSQLBuild.ps1, which builds a SQL Server AlwaysOn cluster and availability group with xSQLServer and DSC."
+header:
+  og_image: /assets/images/post-alwayson-cluster.jpg
+  og_image_alt: "Three servers with databases kept in sync in one cluster"
 categories:
   - blog
 tags:

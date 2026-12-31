@@ -2,6 +2,9 @@
 title: "LabInaBox: On-Premises or in the Cloud"
 date: 2017-08-30T14:48:12-04:00
 excerpt: "Build repeatable demo and lab environments in Azure or on Hyper-V with the new LabInaBox GUI and the PowerShell scripts it generates."
+header:
+  og_image: /assets/images/post-labinabox-cloud.jpg
+  og_image_alt: "A lab in a box moving from a laptop to the cloud"
 categories:
   - blog
 tags:

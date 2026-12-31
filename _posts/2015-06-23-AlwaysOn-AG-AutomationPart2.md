@@ -2,6 +2,9 @@
 title: "AlwaysOn Availability Group Automation Part 2"
 date: 2015-06-23T06:41:20-04:00
 excerpt: "Add one or many databases to an existing AlwaysOn availability group with a repeatable PowerShell script instead of the GUI wizard."
+header:
+  og_image: /assets/images/post-ag-add-database.jpg
+  og_image_alt: "A database being added to an availability group"
 categories:
   - blog
 tags:

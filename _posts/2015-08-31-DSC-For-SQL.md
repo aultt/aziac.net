@@ -2,6 +2,9 @@
 title: "Desired State Configuration(DSC) for SQL Server"
 date: 2015-08-31T06:04:04-04:00
 excerpt: "What PowerShell Desired State Configuration (DSC) is, why DBAs should care, and how to use it to install and configure SQL Server."
+header:
+  og_image: /assets/images/post-dsc-for-sql.jpg
+  og_image_alt: "A configuration checklist applied to a database"
 categories:
   - blog
 tags:
