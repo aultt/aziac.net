@@ -5,9 +5,9 @@ photo: /assets/images/troy-ault.jpg
 intro: "Automation one day at a time!"
 ---
 
-Hi, I'm Troy. I have been working in technology for over 25 years, and if I have to do something more than once I want to automate it.
+Hi, I'm Troy. I build, experiment, and solve real-world technology challenges, then share what works, what doesn't, and the code to help you do it yourself. Here, you'll find hands-on content covering Terraform, Azure, Kubernetes, and my growing exploration of AI agents.
 
-These days I am a Chief Enterprise Architect at Microsoft, working with a large financial services customer on cloud, data, AI and platform engineering. Before that I spent a lot of years working with customers on SQL Server, and then helping them move to Azure. If you look at my older posts you will see plenty of both.
+I have been working in technology for over 25 years, and if I have to do something more than once I want to automate it. These days I am a Chief Enterprise Architect at Microsoft, working with financial services organizations on cloud, data, AI and platform engineering. Before that I spent a lot of years working with customers on SQL Server, and then helping them move to Azure. If you look at my older posts you will see plenty of both.
 
 ## What I work on
 - **Cloud and platform engineering** Azure landing zones, reference architectures and automation
