@@ -13,6 +13,8 @@ tags:
   - SQL Server
 ---
 
+![A PowerShell script creating three availability groups](/assets/images/post-ag-create.jpg)
+
 6/18/2015 11:19:00 AM
 
 AlwaysOn Availability Group Automation Part 1

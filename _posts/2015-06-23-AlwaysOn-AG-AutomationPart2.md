@@ -13,6 +13,8 @@ tags:
   - SQL Server
 ---
 
+![A database being added to an availability group](/assets/images/post-ag-add-database.jpg)
+
 6/23/2015 6:41:20 AM
 
 Last post I talked about the function NewCustomAg which allows you to create availability groups. After running it, you will have an availability group created with one or no databases. Most likely you will want to add several databases to each availability group.  One option would be to utilize the GUI wizard, however, if you want to ensure a repeatable process you may want to utilize a script.  PowerShell again helps us with its integration with SMO.  To assist in this process, I have written a PowerShell module to accompany NewCustomAg.  The module name is Add-CustomAvailabilityDB and can be found in the TechNet Gallery [here](https://web.archive.org/web/20200726220728/https://gallery.technet.microsoft.com/Powershell-Module-To-Add-704fefe0) and in the PowerShell gallery [here](https://www.powershellgallery.com/packages/AddCustomAvailabilityDB/).

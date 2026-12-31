@@ -13,6 +13,8 @@ tags:
   - SQL Server
 ---
 
+![A lab in a box moving from a laptop to the cloud](/assets/images/post-labinabox-cloud.jpg)
+
 8/30/2017 2:48:12 PM
 
 Today building out repeatable demo/lab environments quickly has become a necessity.  Previous this year I released LabInaBox which provided for a quick way to build out lab environments on a Windows 10 machine using Hyper-V.  As more and more customers are looking at Azure I wanted to provide a similar experience for cloud lab deployment.  Today I will walk through the new GUI interface which has been deployed with this release and discuss how you can leverage LabInaBox to build test environments in Hyper-V or in Azure. 

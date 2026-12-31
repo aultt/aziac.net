@@ -14,6 +14,8 @@ tags:
   - Key Vault
 ---
 
+![A vault with a key that keeps passwords out of scripts](/assets/images/post-key-vault.jpg)
+
 8/29/2017 12:42:21 PM
 
 Working with PowerShell I often find myself doing demos which require me to have some form of credentials or other sensitive data.  In the past I’ve used really generic passwords which are easy to work with but always leave a bad taste in your mouth because the passwords are stored in plain text.  Azure has a very nice service called Key Vault which is a great solution to this problem.  To demonstrate I put together a simple script to build a credential and then utilize the credential to login into a virtual machine which is hosted in Azure.

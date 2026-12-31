@@ -11,6 +11,8 @@ tags:
   - SQL Server
 ---
 
+![A database inside a shipping container with a refresh symbol](/assets/images/post-sql-container.jpg)
+
 5/2/2017 1:07:00 PM
 
 Want to stay current with the latest SQL server builds so you can test new features?  Or want the ability to have a quick SQL instance up and running as a development environment?  Now with Docker for Windows and Windows 10 there is a quick and easy way to do both.  In this blog post I will walk through the steps to get you up and running and provide links to further get you familiar with containers. 

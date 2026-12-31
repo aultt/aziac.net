@@ -13,6 +13,8 @@ tags:
   - PowerShell
 ---
 
+![A script signing in to the cloud without a password](/assets/images/post-secure-login.jpg)
+
 8/21/2017 3:53:17 PM
 
 Do you have a need to login to azure securely without being prompted?  Often times I am doing demos or writing automation routines which interact with Azure.  Typically you will see one of two things: 

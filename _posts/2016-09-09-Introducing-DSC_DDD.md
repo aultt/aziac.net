@@ -12,6 +12,8 @@ tags:
   - SQL Server
 ---
 
+![One database sending configuration to three servers](/assets/images/post-data-driven.jpg)
+
 9/9/2016 3:37:59 PM
 
 Working with customers over the past year, many have asked: How can we manage SQL Server configurations at scale in a large enterprise?  PowerShell DSC provides a configuration framework out of the box, however, there isn’t a way to quickly build SQL deployment templates and provision in a DevOps fashion without using a third party product. 

@@ -12,6 +12,8 @@ tags:
   - SQL Server
 ---
 
+![A configuration checklist applied to a database](/assets/images/post-dsc-for-sql.jpg)
+
 8/31/2015 7:53:47 AM
 
 Many people are not familiar with DSC yet so lets first start with what is DSC and why we as DBA’s should care.  DSC is a management framework in PowerShell.  DSC allows us to deploy and manage configuration data.
