@@ -1,6 +1,6 @@
 ---
-title: "Posts by Year"
+title: "All Posts"
 permalink: /posts/
 layout: posts
-author_profile: true
+intro: "Everything I have written, newest first. Pick a year to jump to it."
 ---

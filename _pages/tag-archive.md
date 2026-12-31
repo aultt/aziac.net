@@ -2,5 +2,5 @@
 title: "Posts by Tag"
 permalink: /tags/
 layout: tags
-author_profile: true
+intro: "Pick a topic to jump to its posts."
 ---

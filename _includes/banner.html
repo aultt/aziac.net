@@ -1,0 +1,7 @@
+<div class="hm-banner{% if include.photo %} hm-photo{% endif %}">
+  {% if include.photo %}<img src="{{ include.photo | relative_url }}" alt="{{ site.author.name }}">{% endif %}
+  <div>
+  <h1 id="page-title">{{ include.title }}</h1>
+  {% if include.text %}<p>{{ include.text }}</p>{% endif %}
+  </div>
+</div>

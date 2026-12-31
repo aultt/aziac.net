@@ -1,0 +1,15 @@
+{% comment %}Topic buttons, then the posts under each topic, biggest topic first. Use: include topic-list.html topics=site.tags{% endcomment %}
+{% assign most = 0 %}
+{% for topic in include.topics %}{% if topic[1].size > most %}{% assign most = topic[1].size %}{% endif %}{% endfor %}
+<div class="hm">
+{% include banner.html title=page.title text=page.intro %}
+<div class="hm-chips hm-jump">{% for i in (1..most) reversed %}{% for topic in include.topics %}{% if topic[1].size == i %}<a href="#{{ topic[0] | slugify }}">{{ topic[0] }}<span class="hm-count">{{ i }}</span></a>{% endif %}{% endfor %}{% endfor %}</div>
+{% for i in (1..most) reversed %}{% for topic in include.topics %}{% if topic[1].size == i %}
+<section id="{{ topic[0] | slugify }}">
+<div class="hm-head"><h2>{{ topic[0] }}</h2><a class="hm-more" href="#page-title">Back to top</a></div>
+<div class="hm-list">
+{% for post in topic[1] %}<a href="{{ post.url | relative_url }}">{{ post.title }}<span class="hm-meta">{{ post.date | date: "%B %-d, %Y" }}</span></a>
+{% endfor %}</div>
+</section>
+{% endif %}{% endfor %}{% endfor %}
+</div>

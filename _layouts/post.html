@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{% comment %}Older posts start with a typed date. The banner shows the date, so drop that line.{% endcomment %}
+{% capture stamp %}<p>{{ page.date | date: "%-m/%-d/%Y" }}{% endcapture %}
+{% assign body = content %}
+{% assign halves = content | split: stamp %}
+{% if halves.size == 2 %}
+{% assign typed = halves[1] | split: "</p>" | first %}
+{% if typed.size < 14 %}
+{% capture line %}{{ stamp }}{{ typed }}</p>{% endcapture %}
+{% assign body = content | remove_first: line %}
+{% else %}
+{% assign body = halves[1] | prepend: "<p>" | prepend: halves[0] %}
+{% endif %}
+{% endif %}
+{% assign minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 %}
+<div id="main" role="main">
+<article class="hm h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+<meta itemprop="headline" content="{{ page.title | escape_once }}">
+<header class="hm-banner">
+  <div class="hm-meta"><time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time> &middot; {{ minutes }} minute read</div>
+  <h1 id="page-title" class="p-name">{{ page.title }}</h1>
+  <div class="hm-chips">{% for tag in page.tags %}<a class="p-category" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</div>
+</header>
+<section class="hm-text e-content" itemprop="text">
+{{ body }}
+</section>
+<div class="hm-author">
+  <img src="{{ site.author.avatar | relative_url }}" alt="">
+  <p><strong>Written by {{ site.author.name }}.</strong> {{ site.author.bio }} <a class="hm-more" href="{{ '/about/' | relative_url }}">More about me</a></p>
+</div>
+{% if page.share %}<div class="hm-share">{% include social-share.html %}</div>{% endif %}
+{% if page.previous or page.next %}
+<div class="hm-head"><h2>Next and previous</h2></div>
+<nav class="hm-list" aria-label="Next and previous posts">
+{% if page.next %}<a href="{{ page.next.url | relative_url }}"><span class="hm-meta">Newer</span>{{ page.next.title }}</a>{% endif %}
+{% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="hm-meta">Older</span>{{ page.previous.title }}</a>{% endif %}
+</nav>
+{% endif %}
+{% if page.related %}
+{% assign first_tag = page.tags | first %}
+{% assign same = site.tags[first_tag] %}
+{% assign picks = same | concat: site.posts | uniq %}
+{% assign shown = 0 %}
+<div class="hm-head"><h2>Keep reading</h2><a class="hm-more" href="{{ '/posts/' | relative_url }}">All posts</a></div>
+<div class="hm-grid hm-wide">
+{% for post in picks %}
+{% if post.url == page.url or post.url == page.next.url or post.url == page.previous.url %}{% continue %}{% endif %}
+{% include post-card.html post=post %}
+{% assign shown = shown | plus: 1 %}
+{% if shown == 3 %}{% break %}{% endif %}
+{% endfor %}
+</div>
+{% endif %}
+</article>
+</div>

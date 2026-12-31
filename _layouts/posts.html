@@ -1,0 +1,13 @@
+---
+layout: splash
+---
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<div class="hm">
+{% include banner.html title=page.title text=page.intro %}
+<div class="hm-chips hm-jump">{% for year in years %}<a href="#{{ year.name }}">{{ year.name }}<span class="hm-count">{{ year.items | size }}</span></a>{% endfor %}</div>
+<div class="hm-grid hm-wide hm-jump">
+{% for year in years %}{% for post in year.items %}{% assign anchor = nil %}{% if forloop.first %}{% assign anchor = year.name %}{% endif %}
+{% include post-card.html post=post id=anchor %}
+{% endfor %}{% endfor %}
+</div>
+</div>

@@ -1,0 +1,23 @@
+{% comment %}One post card. Use: include post-card.html post=post{% endcomment %}
+{% comment %}On post pages, Jekyll may not have converted the other posts yet, so convert them here.{% endcomment %}
+{% assign html = include.post.content %}
+{% assign intro = include.post.excerpt %}
+{% unless html contains "<p>" %}{% assign html = html | markdownify %}{% assign intro = intro | markdownify %}{% endunless %}
+{% assign text = intro | strip_html | strip %}
+{% if text.size < 40 %}{% assign text = html | strip_html %}{% endif %}
+{% assign words = text | split: " " %}
+{% assign text = words | join: " " %}
+{% if words[0] contains "/" %}{% assign text = text | remove_first: words[0] | strip %}{% endif %}
+{% if words[2] == "AM" or words[2] == "PM" %}{% assign text = text | remove_first: words[1] | strip | remove_first: words[2] | strip %}{% endif %}
+{% assign pic = "" %}
+{% assign parts = html | split: '<img src="' %}
+{% if parts.size > 1 %}{% assign pic = parts[1] | split: '"' | first %}{% endif %}
+<a class="hm-card{% if include.top %} hm-top{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %} href="{{ include.post.url | relative_url }}">
+  <div class="hm-pic">{% if pic != "" %}<img src="{{ pic }}" alt="">{% else %}{{ include.post.tags | first | default: "Automation" }}{% endif %}</div>
+  <div class="hm-body">
+    <div class="hm-meta">{{ include.post.date | date: "%B %-d, %Y" }}</div>
+    <h3>{{ include.post.title }}</h3>
+    <p>{{ text | truncatewords: 26 }}</p>
+    <span class="hm-more">Read more</span>
+  </div>
+</a>

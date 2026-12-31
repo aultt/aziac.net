@@ -5,7 +5,7 @@ categories:
   - blog
 tags:
   - Azure
-  - Powershell
+  - PowerShell
   - Key Vault
 ---
 
