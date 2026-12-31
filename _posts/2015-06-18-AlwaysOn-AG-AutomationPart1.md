@@ -17,7 +17,6 @@ tags:
 
 6/18/2015 11:19:00 AM
 
-AlwaysOn Availability Group Automation Part 1
 Do you have a need to create multiple availability groups?  Do you wish there was an easy way script and deploy them consistently? PowerShell to the rescue!  PowerShell is the DBA’s best friend in that there are many tasks which can be simplified and automated, saving the DBA precious time to devote to other tasks.  The first PowerShell script I want to share with you can be leveraged to create availability groups.  The module name is NewCustomAG and can be found in the [TechNet Gallery](https://web.archive.org/web/20200726220748/https://gallery.technet.microsoft.com/PowerShell-Module-for-9538e843) and [PowerShell Gallery](https://www.powershellgallery.com/packages/NewCustomAG/).
 
 I want to call out a few prerequisites before moving forward about the function.  This function assumes you have a functional Windows failover cluster with SQL Server installed on all nodes.  SQL Server versions tested were SQL Server 2012 and 2014 on Windows Server 2012 and 2012 R2.  SQL Server client tools and remote server administration tools need to be present on the server where you are running the script.  The script will check to verify AlwaysOn is enabled for the instance and if not, enable and recycle the services.  Therefore, if you don’t want your services recycled you should enable prior to executing the function.
