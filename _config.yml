@@ -13,7 +13,7 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: Infrastructure as Code
+title: Azure Infrastructure as Code
 email:
 description: >- # this means to ignore newlines until "baseurl:"
   Troy Ault's blog on automating cloud and on-premises infrastructure with Terraform,
