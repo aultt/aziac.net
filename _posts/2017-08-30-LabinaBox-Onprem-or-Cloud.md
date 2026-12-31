@@ -18,7 +18,7 @@ First things first we need to install LabInaBox.  The installation msi can be fo
 
 ![Unblock box in the msi file properties](/assets/images/labinabox-1.png)
 
-After executing you will be prompted for the installation Folder by default it will place in the C:LabInaBox folder.  The installation path can be modified, however I would recommend not placing it in the program files folder as files are created by the application in this directory which would require administrative privileges.  After the setup completes you should have a folder structure with supporting files.
+After executing you will be prompted for the installation Folder by default it will place in the C:\LabInaBox folder.  The installation path can be modified, however I would recommend not placing it in the program files folder as files are created by the application in this directory which would require administrative privileges.  After the setup completes you should have a folder structure with supporting files.
 
 ![LabInaBox folder structure](/assets/images/labinabox-2.png)
 
@@ -65,7 +65,7 @@ Creates ResourceGroup for Automation Account
 Creates Automation Account
 Creates Storage Account
 Creates StorageContainer
-Uploads DSC Modules from Install LocationLabInaBoxDSCResourcesAzureAutomation to container
+Uploads DSC Modules from Install Location\LabInaBox\DSCResources\AzureAutomation to container
 Creates AzureAutomationModule from uploaded file
 New-AzureDSCConfigurations
 
