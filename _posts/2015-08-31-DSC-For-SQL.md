@@ -34,11 +34,19 @@ When we talk DSC the first thing we need to understand is how are the configurat
 
 Two different modes exist for the LCM push or pull.  Push allows for configurations to be pushed to the server and applied.  This works well for testing or for a small deployment, however in larger deployments we will most likely look to a pull configuration.  Pull can be a SMB file share or a HTTP website.  Configuration files are stored here and servers periodically check in to see if they are utilizing the most recent configuration.  Depending on their LCM settings they could apply or just monitor.
 
+![LCM configured in push mode](/assets/images/dsc-for-sql-1.png)
+
+![LCM configured in pull mode](/assets/images/dsc-for-sql-2.png)
+
 Now we have an understanding of LCM,how about the configuration where we want to deploy SQL Server and configure it.
 
 Here is the piece of code which will tell the LCM to install SQL Server.  A few parameters are required to be passed and then the configuration can be provided to the node and LCM will do the rest.
 
+![DSC code that installs SQL Server with xSQLServerSetup](/assets/images/dsc-for-sql-3.png)
+
 In addition we probably want to configure SQL Server after the install.  For instance SQL Server performs best when the power plan is set to High Performance. There are likely others we would want to set also such as min and max memory and page file.  There are many possibilities.  I took the most common ones I could think of and created a DSC module.  An example of how you can leverage them is listed below:
+
+![DSC code that sets the power plan, memory, page file and MaxDop](/assets/images/dsc-for-sql-4.png)
 
 Location of the modules are provided below.  Once you have cSQLConfig installed locally you will find an example configuration script in the examples folder.  This should get you started and only need some minor changes for your environment.
 

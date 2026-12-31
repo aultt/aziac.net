@@ -40,6 +40,10 @@ As you see above this script will create a new Resource Group, Key Vault and the
 
 After running the script we now have a Key Vault and we need to go put some secrets in to retrieve.  Now browse to ResourceGroups>MyKeyVault100RG>MyKeyVault100.  Here we will see /assets (Keys, Secrets) and Monitoring (Access Policies).  First if we look at Access Policies we will see our application and user which we granted get and all privileges to above.  Next we will go to Secrets.  Here we want to click + Add change our upload options to Manual and fill in the required fields.  We will do this for both the AdminUser and AdminPass.
 
+![Create a secret form for AdminUser](/assets/images/key-vault-1.png)
+
+![AdminUser and AdminPass in the Secrets list](/assets/images/key-vault-2.png)
+
 # Accessing Key Vault
 We are now ready to consume our secrets!!  We can make calls out to KeyVault and build a credential.  Below is some sample code showing this.
 
@@ -53,6 +57,8 @@ $mycred = New-Object System.Management.Automation.PSCredential ("$($AdminUser.Se
 ```
 
 First we leverage Login-AzurebyCert which is explained in earlier post.  We define which secrets we want to retrieve in this case AdminUser and AdminPass.  We retrieve the values for these then build a credential from them.  After we run the above script if we take a look at $mycred we will see we now have a PSCredential.
+
+![PSCredential output from $mycred](/assets/images/key-vault-3.png)
 
 I can now leverage this credential to pass to any other PowerShell cmdlet which takes a credential as an input.  For my example here I am going to pass it to a PowerShell function I referenced earlier Connect-Mstsc which will allow me to RDP into a windows machine.  This machine could be local in azure or any where for that matter.  I will be automatically logged in without having the need to know or pass credentials.  Below is the actual call.
 

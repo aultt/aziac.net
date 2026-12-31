@@ -11,7 +11,9 @@
 {% if words[2] == "AM" or words[2] == "PM" %}{% assign text = text | remove_first: words[1] | strip | remove_first: words[2] | strip %}{% endif %}
 {% assign pic = "" %}
 {% assign parts = html | split: '<img src="' %}
-{% if parts.size > 1 %}{% assign pic = parts[1] | split: '"' | first %}{% endif %}
+{% comment %}Only use a picture that opens the post. Screenshots further down are unreadable at card size.{% endcomment %}
+{% assign lead = parts[0] | strip_html | strip %}
+{% if parts.size > 1 and lead == "" %}{% assign pic = parts[1] | split: '"' | first %}{% endif %}
 <a class="hm-card{% if include.top %} hm-top{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %} href="{{ include.post.url | relative_url }}">
   <div class="hm-pic">{% if pic != "" %}<img src="{{ pic }}" alt="">{% else %}{{ include.post.tags | first | default: "Automation" }}{% endif %}</div>
   <div class="hm-body">

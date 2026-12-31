@@ -18,6 +18,8 @@ Arguments:  This is an optional parameter but required for SSMS so it doesn’t 
 ProductId: This is the GUID found in the uninstall key of the registry.  This allows DSE to remove the software if we set Ensure to “Absent”
 Credential:  Credential of the user which has the privileges to install the software.
 
+![DSC configuration that installs SSMS](/assets/images/ssms-dsc-1.jpg)
+
 Adding a link to the file as formatting is getting lost when pasted into the blog.
 For reference below is the link for additional details on the Package Resource.
 https://msdn.microsoft.com/en-us/powershell/dsc/packageResource

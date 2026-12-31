@@ -9,6 +9,8 @@ tags:
   - Failover Cluster
 ---
 
+![Automation gears](/assets/images/dsc-fci-1.jpg)
+
 10/20/2017 3:16:29 PM
 
 Following up from my last post I have published the Failover Cluster Instance composite configurations and updated the previous configurations.  Initially lets talk about the updates to the which were pushed.
