@@ -14,9 +14,10 @@
 {% comment %}Only use a picture that opens the post. Screenshots further down are unreadable at card size.{% endcomment %}
 {% assign lead = parts[0] | strip_html | strip %}
 {% if parts.size > 1 and lead == "" %}{% assign pic = parts[1] | split: '"' | first %}{% endif %}
-{% comment %}No picture at the top of the post? Use its share image, edge to edge.{% endcomment %}
+{% comment %}Share images are drawn to fill the card. Use one when the post has no picture at the top, or when it is that picture.{% endcomment %}
 {% assign fill = false %}
-{% if pic == "" and include.post.header.og_image %}{% assign pic = include.post.header.og_image | relative_url %}{% assign fill = true %}{% endif %}
+{% assign share = include.post.header.og_image %}
+{% if share and pic == "" %}{% assign pic = share | relative_url %}{% assign fill = true %}{% elsif share and pic contains share %}{% assign fill = true %}{% endif %}
 <a class="hm-card{% if include.top %} hm-top{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %} href="{{ include.post.url | relative_url }}">
   <div class="hm-pic{% if fill %} hm-fill{% endif %}">{% if pic != "" %}<img src="{{ pic }}" alt="">{% else %}{{ include.post.tags | first | default: "Automation" }}{% endif %}</div>
   <div class="hm-body">

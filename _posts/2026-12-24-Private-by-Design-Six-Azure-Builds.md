@@ -2,6 +2,9 @@
 title: "Private by Design: Six Azure Builds You Can Automate Today"
 date: 2026-12-24T00:00:20-05:00
 excerpt: "Six open source Terraform proof of concepts for private networking in Azure, including what each one does not protect and what I have not tested."
+header:
+  og_image: /assets/images/privateazurepocs-banner.png
+  og_image_alt: "Robot arm placing private Azure builds on a conveyor belt"
 categories:
   - blog
 tags:

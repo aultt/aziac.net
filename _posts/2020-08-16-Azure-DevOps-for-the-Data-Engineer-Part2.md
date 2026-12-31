@@ -2,6 +2,9 @@
 title: "Azure DevOps for the Data Engineer Part 2"
 date: 2020-08-16T00:00:20-04:00
 excerpt: "Extend the Azure DevOps pipeline with a developer workstation and a stand alone SQL Server, both joined to your lab domain."
+header:
+  og_image: /assets/images/post-devops-workstation.jpg
+  og_image_alt: "A developer workstation and a SQL Server joined to one domain"
 categories:
   - blog
 tags:
@@ -11,7 +14,7 @@ tags:
   - SQL Server
 ---
 
-![image0](/assets/images/DevOpsPart2Image0.png)
+![A developer workstation and a SQL Server joined to one domain](/assets/images/post-devops-workstation.jpg)
 
 8/16/2020
 

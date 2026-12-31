@@ -2,6 +2,9 @@
 title: "Desired State Configuration (DSC) for SQL Server FailoverCluster"
 date: 2017-10-20T03:16:20-04:00
 excerpt: "New DSC composite resources for building a SQL Server Failover Cluster Instance, covering the first node and each additional node."
+header:
+  og_image: /assets/images/post-failover-dsc.jpg
+  og_image_alt: "Gears adding a second node to a finished cluster node"
 categories:
   - blog
 tags:
@@ -10,7 +13,7 @@ tags:
   - Failover Cluster
 ---
 
-![Automation gears](/assets/images/dsc-fci-1.jpg)
+![Gears adding a second node to a finished cluster node](/assets/images/post-failover-dsc.jpg)
 
 10/20/2017 3:16:29 PM
 

@@ -2,6 +2,9 @@
 title: "Lift and Shift SSIS to Azure"
 date: 2019-03-08T00:00:20-04:00
 excerpt: "Move SSIS packages to Azure with minimal changes using the Azure-SSIS integration runtime, including packages that use Windows file shares."
+header:
+  og_image: /assets/images/post-ssis-lift.jpg
+  og_image_alt: "A crane lifting a package up to a database in the cloud"
 categories:
   - blog
 tags:
@@ -9,7 +12,7 @@ tags:
   - SQL Server
 ---
 
-![image0](/assets/images/liftandshiftimage0.png)
+![A crane lifting a package up to a database in the cloud](/assets/images/post-ssis-lift.jpg)
 
 3/8/2019
 

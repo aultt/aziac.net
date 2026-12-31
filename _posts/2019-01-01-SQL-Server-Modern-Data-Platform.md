@@ -2,6 +2,9 @@
 title: "SQL Server Modern Data Platform"
 date: 2019-01-01T00:00:20-04:00
 excerpt: "PaaS, IaaS or physical? A look at the options for running SQL Server and how to decide which one fits your data platform."
+header:
+  og_image: /assets/images/post-data-platform.jpg
+  og_image_alt: "One database with three choices: cloud service, cloud server or physical server"
 categories:
   - blog
 tags:
@@ -9,7 +12,7 @@ tags:
   - ARM
 ---
 
-![image0](/assets/images/sqlmdpimage0.png)
+![One database with three choices: cloud service, cloud server or physical server](/assets/images/post-data-platform.jpg)
 
 1/1/2019
 

@@ -3,7 +3,8 @@ title: "Automating SQL Server in Azure Part 3"
 date: 2019-01-15T06:41:20-04:00
 excerpt: "Part 3 of 3: deploy a SQL Server Failover Cluster Instance on Storage Spaces Direct in Azure with an ARM template and DSC."
 header:
-  og_image: /assets/images/autosqlpart3image0.png
+  og_image: /assets/images/post-failover-s2d.jpg
+  og_image_alt: "Two servers in a failover cluster sharing one pool of disks"
 categories:
   - blog
 tags:
@@ -13,7 +14,7 @@ tags:
   - SQL Server
 ---
 
-![image0](/assets/images/autosqlpart3image0.png)
+![Two servers in a failover cluster sharing one pool of disks](/assets/images/post-failover-s2d.jpg)
 
 1/15/2019
 

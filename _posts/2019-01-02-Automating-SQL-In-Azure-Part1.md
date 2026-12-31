@@ -3,7 +3,8 @@ title: "Automating SQL Server in Azure Part 1"
 date: 2019-01-2T06:41:20-04:00
 excerpt: "Part 1 of 3: deploy a stand alone SQL Server to an existing Azure VNet and domain with an ARM template and DSC."
 header:
-  og_image: /assets/images/autosqlpart1image0.png
+  og_image: /assets/images/post-vm-template.jpg
+  og_image_alt: "A template creating a SQL Server in the cloud"
 categories:
   - blog
 tags:
@@ -13,7 +14,7 @@ tags:
   - SQL Server
 ---
 
-![image0](/assets/images/autosqlpart1image0.png)
+![A template creating a SQL Server in the cloud](/assets/images/post-vm-template.jpg)
 
 1/2/2019
 

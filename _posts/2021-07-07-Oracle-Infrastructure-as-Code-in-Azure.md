@@ -3,7 +3,8 @@ title: "Oracle Infrastructure as Code in Azure"
 date: 2021-07-07T00:00:20-04:00
 excerpt: "Deploy an Oracle environment in Azure with no public endpoints, using Terraform for the infrastructure and Ansible for the configuration."
 header:
-  og_image: /assets/images/oraclePostImage.jpeg
+  og_image: /assets/images/post-oracle-iac.jpg
+  og_image_alt: "Terraform and Ansible deploying a locked down database to the cloud"
 categories:
   - blog
 tags:
@@ -13,7 +14,7 @@ tags:
   - Ansible
 ---
 
-![Architecture Diagram1](/assets/images/oraclePostImage.jpeg)
+![Terraform and Ansible deploying a locked down database to the cloud](/assets/images/post-oracle-iac.jpg)
 
 7/7/2021
 

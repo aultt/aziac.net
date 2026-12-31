@@ -19,7 +19,6 @@
 .hm a.hm-card,.hm a.hm-card:visited{color:var(--ink)}
 .hm-pic{display:flex;align-items:center;justify-content:center;height:180px;background:linear-gradient(135deg,#14305c,#1b6fc2);color:#fff;font-weight:700;font-size:1.3rem}
 .hm-pic img{width:100%;height:100%;padding:.8rem;background:#fff;border-bottom:1px solid var(--line);object-fit:contain}
-.hm-fill img{padding:0;object-fit:cover}
 .hm-body{padding:1.2rem 1.3rem 1.4rem}
 .hm-body h3{font-size:1.12rem;line-height:1.35}
 .hm-meta{font-size:.82rem;color:var(--soft)}
@@ -97,3 +96,7 @@
 .hm-photo{flex-direction:column;align-items:flex-start;gap:1rem}
 .hm-wide,.hm-list,.hm-text .hm-tiles{grid-template-columns:minmax(0,1fr)}
 }
+/* Drawn post pictures are 2:1, so the card takes that shape and nothing is cropped */
+.hm .hm-fill{height:auto;aspect-ratio:2/1;background:#0b1530}
+.hm .hm-fill img{padding:0;border:0;background:none;object-fit:contain}
+.hm .hm-top .hm-fill{aspect-ratio:auto}

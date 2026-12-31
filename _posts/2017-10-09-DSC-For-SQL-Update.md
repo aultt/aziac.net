@@ -2,6 +2,9 @@
 title: "Desired State Configuration (DSC) for SQL Server AlwaysOn"
 date: 2017-10-09T06:04:04-04:00
 excerpt: "Use DSC composite resources to simplify SQL Server builds, from a stand alone instance to primary and secondary AlwaysOn nodes."
+header:
+  og_image: /assets/images/post-dsc-blocks.jpg
+  og_image_alt: "Building blocks assembled into a SQL Server"
 categories:
   - blog
 tags:
@@ -10,7 +13,7 @@ tags:
   - AlwaysOn
 ---
 
-![Superhero revealing a PowerShell logo](/assets/images/dsc-update-1.jpg)
+![Building blocks assembled into a SQL Server](/assets/images/post-dsc-blocks.jpg)
 
 10/9/2017 6:04:53 PM
 
