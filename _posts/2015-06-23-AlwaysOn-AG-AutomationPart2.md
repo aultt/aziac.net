@@ -29,6 +29,8 @@ Function will loop through each server and databases.  Depending on parameters p
 
 Examples of the function are listed below:
 
-Add-CustomAvailabilityDB -Servers TNSQL3001,WASQL3001 -SqlAgName AG-TNWA3004 -Databases Test1 -BackupDirectory ohnas001SQLBackups –verbose
+```powershell
+Add-CustomAvailabilityDB -Servers TNSQL3001,WASQL3001 -SqlAgName AG-TNWA3004 -Databases Test1 -BackupDirectory \\ohnas001\SQLBackups -verbose
 
-Add-CustomAvailabilityDB -Servers TNSQL3001,WASQL3001,MISQL3001 -SqlAgName AG-TNWA3004 -Databases Test1,Test2,Test3,Test4,Test5 -BackupDirectory ohnas001SQLBackups -verbose
+Add-CustomAvailabilityDB -Servers TNSQL3001,WASQL3001,MISQL3001 -SqlAgName AG-TNWA3004 -Databases Test1,Test2,Test3,Test4,Test5 -BackupDirectory \\ohnas001\SQLBackups -verbose
+```

@@ -20,15 +20,17 @@ With NewCustomAG you can now create a script to create all the availability grou
 
 For instance I may create a script such as below:
 
+```powershell
 Import-Module NewCustomAG
 
-New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPAdmin-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.32,192.168.71.32 -BackupDirectory ohnas001SQLBackups -verbose
+New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPAdmin-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.32,192.168.71.32 -BackupDirectory \\ohnas001\SQLBackups -verbose
 
-New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPBI-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.33,192.168.71.33 -BackupDirectory ohnas001SQLBackups -verbose 
+New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPBI-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.33,192.168.71.33 -BackupDirectory \\ohnas001\SQLBackups -verbose
 
-New-CustomAG -Servers TNSQL3001,WASQL3001– SqlAgName AG-SPContent01-3001 -CNO CLUWATN3001-IPAddresses 192.168.81.34,192.168.71.34 -BackupDirectory ohnas001SQLBackups -verbose 
+New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPContent01-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.34,192.168.71.34 -BackupDirectory \\ohnas001\SQLBackups -verbose
 
-New-CustomAG -Servers TNSQL3001,WASQL3001– SqlAgName AG-SPService01-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.35,192.168.71.35 -BackupDirectory ohnas001SQLBackups -verbose 
+New-CustomAG -Servers TNSQL3001,WASQL3001 -SqlAgName AG-SPService01-3001 -CNO CLUWATN3001 -IPAddresses 192.168.81.35,192.168.71.35 -BackupDirectory \\ohnas001\SQLBackups -verbose
+```
 
 This will create four empty availability groups for me.  For many large companies DBAs do not have the ability to create computer objects in the default OU of active directory.  Often times companies will create an OU specifically for their database servers and grant the DBA’s privileges.  In this case additional steps need to occur.  When you create the availability, listener it will attempt to create the Computer object in the default OU and will fail since you as a DBA do not have privileges there.  However, if the object exists and is disabled, SQL will be able to enable it.  The PowerShell module will ask for the Cluster Name Object(CNO), the script will look up the object and take the OU Path, and create the Availability Group Listener computer object in the same path.  After creating the computer object, it will assign the appropriate privileges to the CNO so when the listener is created it can enable it.  A dummy database is created and dropped when done for each DB since an availability group requires a database exist at time of creation.  All backup files are removed after the script completes.
 

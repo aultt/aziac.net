@@ -69,12 +69,14 @@ Select Properties on the left menu
 Record the value of Resource ID
 azuredeploy.json is the main template which holds all of the resource definitions for the template we are deploying. I’m going to point out a few things of interest within this file. The first entry you will see that is notable is the parameters block. Each item within this block can be defined within the parameters file if the default value listed does not meet your needs. As an example, one parameter which is missing from the parameter file is sqlSysAdmins. This is the group which you would like to be granted the SysAdmins role in SQL Server. To add this to your parameter file, you simply put a comma after the } which closes out existingSubnet, and place the name and value. For example, for me it would look like the below:
 
-“existingSubnetName”: {
-“value”: “data”
+```json
+"existingSubnetName": {
+    "value": "data"
 },
-“sqlSysAdmins”:{
-“value”: “TAMZ\DBA”
+"sqlSysAdmins":{
+    "value": "TAMZ\\DBA"
 }
+```
 
 Any additional parameters would follow the same pattern. As we look through the remainder of the template, we will see resources such as the network interface get created as well as the virtual machine. The last resource we will see within the template is an extension called DSC. If you are unfamiliar with DSC, it stands for Desired State Configuration. If you are looking to become more familiar with it, please see some of my earlier blog posts on DSC.
 

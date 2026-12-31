@@ -20,11 +20,12 @@ Once you are in SSMS if you would like to change any of server configuration pro
 
 Now anytime I want to test with the latest SQL Server bits I simple run one PowerShell script and within a couple seconds I have a new instance of SQL Server with a database I can query.
 
-$Container = ‘LatestSQL’
-$Database = “AdventureWorks2016CTP3”
+```powershell
+$Container = 'LatestSQL'
+$Database = "AdventureWorks2016CTP3"
 
 #Check for existance of Container
-$Current = docker ps –filter “name=$Container”
+$Current = docker ps --filter "name=$Container"
 
 #Remove our current container so we can replace it
 if ($Current){docker rm -v $Container -f}
@@ -33,26 +34,27 @@ if ($Current){docker rm -v $Container -f}
 docker pull microsoft/mssql-server-linux
 
 #Creates new container using the latest bits
-docker run -v d:Docker://volumes/Docker –name $Container -e ‘ACCEPT_EULA=Y’ -e ‘SA_PASSWORD=P@ssw0rd’ -p 1433:1433 -d microsoft/mssql-server-linux
+docker run -v d:\Docker://volumes/Docker --name $Container -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=P@ssw0rd' -p 1433:1433 -d microsoft/mssql-server-linux
 
 #Loop until SQL is up
 Do
 {
-try {Start-Sleep -Seconds 2
-$Test = Invoke-Sqlcmd -ServerInstance . -U sa -P P@ssw0rd -Query “Select @@version” -ErrorAction SilentlyContinue
-if ($test) {$loop = $loop+1}
+    try {Start-Sleep -Seconds 2
+        $Test = Invoke-Sqlcmd -ServerInstance . -U sa -P P@ssw0rd -Query "Select @@version" -ErrorAction SilentlyContinue
+        if ($test) {$loop = $loop+1}
 
-}
-catch {Write-Output “Waiting for SQL to Start….”}
+    }
+    catch {Write-Output "Waiting for SQL to Start...."}
 }
 until ($loop -eq 3)
 
 #Restore a backup of my Sample Database
-Write-Output “Restoring Database to SQL Server….”
-$Query =”RESTORE DATABASE [$($Database)] FROM DISK = N’/volumes/Docker/$($Database).bak’ WITH FILE = 1, MOVE N’$($Database)_Data’ TO N’/var/opt/mssql/data$($Database)_Data.mdf’, `
-MOVE N’$($Database)_Log’ TO N’/var/opt/mssql/data$($Database)_Log.ldf’, MOVE N’$($Database)_mod’ TO N’/var/opt/mssql/data$($Database)_mod’, NOUNLOAD, STATS = 5″
+Write-Output "Restoring Database to SQL Server...."
+$Query ="RESTORE DATABASE [$($Database)] FROM DISK = N'/volumes/Docker/$($Database).bak' WITH FILE = 1, MOVE N'$($Database)_Data' TO N'/var/opt/mssql/data\$($Database)_Data.mdf', `
+MOVE N'$($Database)_Log' TO N'/var/opt/mssql/data\$($Database)_Log.ldf', MOVE N'$($Database)_mod' TO N'/var/opt/mssql/data\$($Database)_mod', NOUNLOAD, STATS = 5"
 
 Invoke-Sqlcmd -ServerInstance . -U sa -P P@ssw0rd -Query $Query
 
 #Launch SSMS
-Invoke-Item “C:Program Files (x86)Microsoft SQL Server140ToolsBinnManagementStudioSsms.exe”
+Invoke-Item "C:\Program Files (x86)\Microsoft SQL Server\140\Tools\Binn\ManagementStudio\Ssms.exe"
+```

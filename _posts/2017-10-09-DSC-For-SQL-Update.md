@@ -38,15 +38,17 @@ Enables TCP for SQL Server listening on 1433 or the port passed
 And finally sets 10 different SQL Server Configuration items based on the paramaters supplied.
 To recap a single call to:
 
+```powershell
 SingleInstanceInstall Standalone
 {
-Server = $Node.Nodename
-SetupSourcePath = $Node.SetupSourcePath
-SQLSysAdminAccounts = $Node.SQLSysAdminAccounts
-SqlInstallCredential = $Node.SqlInstallCredential
-SqlServiceCredential = $Node.SqlServiceCredential
-SqlAgentServiceCredential = $Node.SqlAgentServiceCredential
+    Server = $Node.Nodename
+    SetupSourcePath = $Node.SetupSourcePath
+    SQLSysAdminAccounts = $Node.SQLSysAdminAccounts
+    SqlInstallCredential = $Node.SqlInstallCredential
+    SqlServiceCredential = $Node.SqlServiceCredential
+    SqlAgentServiceCredential = $Node.SqlAgentServiceCredential
 }
+```
 
 will give us a completely configured stand along SQL server ready to go.
 
@@ -95,27 +97,30 @@ The remainder of the example is the same.  We copy resources to the server, gene
 ## Secondary AlwaysOn Example
 [SecondaryAlwaysOn_Example.ps1](https://github.com/aultt/DSCSQLCompositeResources/blob/master/Modules/SQLCompositeResources/DSCResources/SecondaryAlwaysOn/Examples/SecondaryAlwaysOn_Example.ps1) will look very similar to PrimaryAlwaysOn_Example.ps1 with the difference being it passes all the secondary Nodes in the $ConfigData section as showed below, and calls SecondaryAlwyasOn and AvailabilityGroupJoin:
 
+```powershell
 $ConfigData = @{
-AllNodes = @(
-@{
-NodeName = ‘*’
-SqlInstallCredential = $SqlInstallCredential
-SqlServiceCredential = $SqlServiceCredential
-SqlAgentServiceCredential = $SqlAgentServiceCredential
-MofPath = ‘C:Mofs’
-SetupSourcePath = ‘dsc-dcsqlserver’
-SQLSysAdminAccounts = ‘DSCAdministrator’
-ClusterName = ‘DSCTestCluster’
-ClusterIP =‘192.168.210.99’
-PSDscAllowPlainTextPassword = $true
-PSDscAllowDomainUser =$true
-PrimaryAlwaysOnNode = ‘DSC-SQL4’
-AvailabilityGroupName =@(‘AG1’,‘AG2’)
+    AllNodes = @(
+        @{
+            NodeName = '*'
+            SqlInstallCredential = $SqlInstallCredential
+            SqlServiceCredential = $SqlServiceCredential
+            SqlAgentServiceCredential = $SqlAgentServiceCredential
+            MofPath = 'C:\Mofs'
+            SetupSourcePath = '\\dsc-dc\sqlserver'
+            SQLSysAdminAccounts = 'DSC\Administrator'
+            ClusterName = 'DSCTestCluster'
+            ClusterIP ='192.168.210.99'
+            PSDscAllowPlainTextPassword = $true
+            PSDscAllowDomainUser =$true
+            PrimaryAlwaysOnNode = 'DSC-SQL4'
+            AvailabilityGroupName =@('AG1','AG2')
+        }
+        @{NodeName ="DSC-SQL5"}
+        @{NodeName ="DSC-SQL6"}
+    )
 }
-@{NodeName =“DSC-SQL5”}
-@{NodeName =“DSC-SQL6”}
-)
-}
+```
+
 ### SecondaryAlwayson
 SecondaryAlwaysOn will look very similar to PrimaryAlwaysOn.  Lets take a look at the differences in the module [SecondaryAlwaysOn.schema.psm1](https://github.com/aultt/DSCSQLCompositeResources/blob/master/Modules/SQLCompositeResources/DSCResources/SecondaryAlwaysOn/SecondaryAlwaysOn.schema.psm1).  Here we call SingleInstanceInstall and windows ClusterInstall just as we did in PrimaryAlwaysOn.  What’s different here is that we need to wait for the Cluster to be created from the PrimaryAlwaysOn configuration before we can proceed, so we make a call to the resource xWaitForCluster.  Once the cluster has been found, we make a call to xCluster to join the cluster and then to EnableAlwaysOn to enable alwaysOn on the node.  We have now completed our alwayson configuration on our secondary.
 
