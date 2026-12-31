@@ -5,7 +5,7 @@ photo: /assets/images/troy-ault.jpg
 intro: "Automation one day at a time!"
 ---
 
-Hi, I'm Troy. I have been working in technology for over 25 years, and I still like building things and figuring out how they work. If I have to do something more than once, I want to automate it. This blog is where I share what I learn along the way, including the things that didn't work the first time.
+Hi, I'm Troy. I have been working in technology for over 25 years, and if I have to do something more than once, I want to automate it.
 
 These days I am a Chief Enterprise Architect at Microsoft, working with financial services organizations on cloud, data, AI and platform engineering. Before that I spent a lot of years working with customers on SQL Server, and then helping them move to Azure. If you look at my older posts you will see plenty of both.
 
@@ -24,7 +24,7 @@ These days I am a Chief Enterprise Architect at Microsoft, working with financia
 - **HSN**, Sr. Architect, 2010 to 2012
 {: .hm-timeline}
 
-## Why I Write This Blog
+## Why I write this blog
 
 I'm naturally curious, and I've always enjoyed figuring out how things work, how to make them better, and how to simplify the complicated stuff.
 
