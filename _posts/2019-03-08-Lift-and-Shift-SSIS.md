@@ -1,6 +1,7 @@
 ---
 title: "Lift and Shift SSIS to Azure"
 date: 2019-03-08T00:00:20-04:00
+excerpt: "Move SSIS packages to Azure with minimal changes using the Azure-SSIS integration runtime, including packages that use Windows file shares."
 categories:
   - blog
 tags:

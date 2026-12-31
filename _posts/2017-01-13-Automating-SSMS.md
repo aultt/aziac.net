@@ -1,6 +1,7 @@
 ---
 title: "Automating the installation of SSMS with DSC"
 date: 2017-01-13T08:40:20-04:00
+excerpt: "SQL Server 2016 no longer includes SSMS. Here is a simple DSC configuration that automates the installation with the Package resource."
 categories:
   - blog
 tags:
@@ -22,5 +23,5 @@ Credential:  Credential of the user which has the privileges to install the soft
 
 Adding a link to the file as formatting is getting lost when pasted into the blog.
 For reference below is the link for additional details on the Package Resource.
-https://msdn.microsoft.com/en-us/powershell/dsc/packageResource
+https://learn.microsoft.com/en-us/powershell/dsc/reference/resources/windows/packageresource?view=dsc-1.1
 DSC has a lot of flexibility for automating your infrastructure stay tuned next I will be talking about modifying environment Variables and running PowerShell scripts with DSC.

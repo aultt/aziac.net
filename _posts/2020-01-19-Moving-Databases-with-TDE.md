@@ -1,6 +1,7 @@
 ---
 title: "Moving Databases with TDE to Azure SQL MI"
 date: 2020-01-19T06:41:20-04:00
+excerpt: "Move a TDE encrypted database to Azure SQL Managed Instance: export the certificate, import it and automate the database restores."
 categories:
   - blog
 tags:

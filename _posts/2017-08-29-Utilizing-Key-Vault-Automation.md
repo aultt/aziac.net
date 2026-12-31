@@ -1,6 +1,7 @@
 ---
 title: "Utilizing Key Vault for Automation"
 date: 2017-08-29T00:00:20-04:00
+excerpt: "Keep passwords out of your scripts. Create an Azure Key Vault with PowerShell, store your secrets and build a credential from them."
 categories:
   - blog
 tags:

@@ -1,6 +1,7 @@
 ---
 title: "Creating a SQL container that’s always the Latest build"
 date: 2017-05-02T00:00:20-04:00
+excerpt: "Use Docker for Windows and one PowerShell script to get a SQL Server container on the latest build with your sample database restored."
 categories:
   - blog
 tags:

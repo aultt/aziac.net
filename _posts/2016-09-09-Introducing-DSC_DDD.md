@@ -1,6 +1,7 @@
 ---
 title: "Introducing DSC Data Driven Deployment"
 date: 2016-09-09T03:37:20-04:00
+excerpt: "An open source, data driven way to deploy and manage SQL Server configurations at scale with PowerShell DSC and a SQL database."
 categories:
   - blog
 tags:
@@ -18,7 +19,7 @@ Initially available in the project are two configurations: SQLStandAlone and SQL
 Provide a mechanism to validate the configuration and redeploy
 Provide history tracking of configuration overtime
 Provide reporting/auditing of configurations
-Over the past couple of months I have spoken with many of you about this solution, and it is now publicly available as a sanctioned open source project on [GitHub](ttps://github.com/Microsoft/DSC-data-driven-deployment)
+Over the past couple of months I have spoken with many of you about this solution, and it is now publicly available as a sanctioned open source project on [GitHub](https://github.com/Microsoft/DSC-data-driven-deployment)
 
 Please feel free to add Issues/Feature requests and Contribute to the project
 

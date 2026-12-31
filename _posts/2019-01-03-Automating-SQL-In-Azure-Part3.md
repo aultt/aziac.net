@@ -1,6 +1,9 @@
 ---
 title: "Automating SQL Server in Azure Part 3"
 date: 2019-01-15T06:41:20-04:00
+excerpt: "Part 3 of 3: deploy a SQL Server Failover Cluster Instance on Storage Spaces Direct in Azure with an ARM template and DSC."
+header:
+  og_image: /assets/images/autosqlpart3image0.png
 categories:
   - blog
 tags:

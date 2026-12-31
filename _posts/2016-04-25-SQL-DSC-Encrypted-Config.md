@@ -1,6 +1,7 @@
 ---
 title: "SQL Server DSC Encrypted Configuration"
 date: 2016-04-25T00:00:20-04:00
+excerpt: "Stop storing passwords in clear text in your DSC mof files. Set up a certificate template and encrypt your SQL Server configuration."
 categories:
   - blog
 tags:

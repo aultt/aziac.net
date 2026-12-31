@@ -1,6 +1,7 @@
 ---
 title: "Enabling Auditing and Diagnostics on Azure SQL with PowerShell"
 date: 2019-10-31T00:00:20-04:00
+excerpt: "Two PowerShell scripts that turn on auditing and diagnostics for every database in Azure SQL Database and Managed Instance."
 categories:
   - blog
 tags:

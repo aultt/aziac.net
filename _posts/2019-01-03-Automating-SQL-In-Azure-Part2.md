@@ -1,6 +1,7 @@
 ---
 title: "Automating SQL Server in Azure Part 2"
 date: 2019-01-3T06:41:20-04:00
+excerpt: "Part 2 of 3: deploy SQL Server AlwaysOn availability groups to an existing Azure VNet and domain with an ARM template and DSC."
 categories:
   - blog
 tags:

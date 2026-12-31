@@ -1,6 +1,7 @@
 ---
 title: "Managing Azure Data Services Costs through Automation"
 date: 2019-10-29T06:41:20-04:00
+excerpt: "Start and stop Azure data services only when you need them, using Logic Apps called from an Azure Data Factory pipeline."
 categories:
   - blog
 tags:

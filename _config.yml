@@ -20,6 +20,9 @@ description: >- # this means to ignore newlines until "baseurl:"
   Kubernetes and AI agents.
 #twitter_username: username
 github_username: aultt
+# Picture used when a page is shared, unless the page sets header.og_image
+og_image: /assets/images/privateazurepocs-banner.png
+og_image_alt: "Robot arm placing private Azure builds on a conveyor belt"
 minimal_mistakes_skin: default
 search: true
 

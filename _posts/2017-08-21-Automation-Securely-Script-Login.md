@@ -1,6 +1,7 @@
 ---
 title: "Automation with Azure? How to securely script login?"
 date: 2017-08-21T15:53:17-04:00
+excerpt: "Log in to Azure from a script without a prompt or a plain text password, using a service principal and a certificate."
 categories:
   - blog
 tags:

@@ -1,6 +1,7 @@
 ---
 title: "AlwaysOn Availability Group Automation Part 2"
 date: 2015-06-23T06:41:20-04:00
+excerpt: "Add one or many databases to an existing AlwaysOn availability group with a repeatable PowerShell script instead of the GUI wizard."
 categories:
   - blog
 tags:
@@ -11,7 +12,7 @@ tags:
 
 6/23/2015 6:41:20 AM
 
-Last post I talked about the function NewCustomAg which allows you to create availability groups. After running it, you will have an availability group created with one or no databases. Most likely you will want to add several databases to each availability group.  One option would be to utilize the GUI wizard, however, if you want to ensure a repeatable process you may want to utilize a script.  PowerShell again helps us with its integration with SMO.  To assist in this process, I have written a PowerShell module to accompany NewCustomAg.  The module name is Add-CustomAvailabilityDB and can be found in the TechNet Gallery [here](https://gallery.technet.microsoft.com/Powershell-Module-To-Add-704fefe0) and in the PowerShell gallery [here](https://www.powershellgallery.com/packages/AddCustomAvailabilityDB/).
+Last post I talked about the function NewCustomAg which allows you to create availability groups. After running it, you will have an availability group created with one or no databases. Most likely you will want to add several databases to each availability group.  One option would be to utilize the GUI wizard, however, if you want to ensure a repeatable process you may want to utilize a script.  PowerShell again helps us with its integration with SMO.  To assist in this process, I have written a PowerShell module to accompany NewCustomAg.  The module name is Add-CustomAvailabilityDB and can be found in the TechNet Gallery [here](https://web.archive.org/web/20200726220728/https://gallery.technet.microsoft.com/Powershell-Module-To-Add-704fefe0) and in the PowerShell gallery [here](https://www.powershellgallery.com/packages/AddCustomAvailabilityDB/).
 
 First we will call out the prerequisites.  Function assumes you have a working windows failover cluster, with SQL server installed and AlwaysOn enabled.  In addition it assumes the availability group you pass is created.  Any of the assumptions listed here will cause the function to abort and return an error.  Function was tested on SQL Server 2012 and SQL Server 2014 on Windows Server 2012 and 2012 R2.  Function will validate that the database(s) don’t exist already in another availability group, if it does, it will error and call out the group it currently exists in.  The final check is to validate that each database is in full recovery model.  If the database is not in full recovery, then it will alter the database and place it in full recovery.
 

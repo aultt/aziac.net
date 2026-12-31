@@ -1,6 +1,9 @@
 ---
 title: "Azure DevOps for the Data Engineer Part 1"
 date: 2020-08-10T00:00:20-04:00
+excerpt: "Build an Azure DevOps pipeline that deploys a domain controller with ARM and DSC, the first building block for a SQL Server lab."
+header:
+  og_image: /assets/images/DevOpsPart1Image0.png
 categories:
   - blog
 tags:

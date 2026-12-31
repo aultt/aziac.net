@@ -1,6 +1,7 @@
 ---
 title: "SQL Server Modern Data Platform"
 date: 2019-01-01T00:00:20-04:00
+excerpt: "PaaS, IaaS or physical? A look at the options for running SQL Server and how to decide which one fits your data platform."
 categories:
   - blog
 tags:
