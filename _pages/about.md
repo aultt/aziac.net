@@ -24,12 +24,21 @@ These days I am a Chief Enterprise Architect at Microsoft, working with financia
 - **HSN**, Sr. Architect, 2010 to 2012
 {: .hm-timeline}
 
-## Why I write this blog
-Working with customers, I often get asked the same questions. How do I automate this install? How do I log in without putting a password in my script? How do I build a lab without it taking all week? Once I have worked through the answer, I write it up here for others, and for myself to reference later.
+## Why I Write This Blog
 
-It does pay off. Automating SQL Server deployments made delivery 86% faster for the teams I worked with, and the automation we built saved more than 950 hours of work a year.
+I'm naturally curious, and I've always enjoyed figuring out how things work, how to make them better, and how to simplify the complicated stuff.
 
-Most posts come with the code on GitHub, so take it, change it and let me know what you would do differently. Happy automating!
+Working with customers throughout my career, I've encountered many of the same challenges. Whether it's automating infrastructure, eliminating passwords from scripts, building repeatable lab environments, or exploring new technologies, there's almost always a better way to do things.
+
+This blog is where I share that journey. The successes, the mistakes, the lessons learned, and the code that brings it all together.
+
+I've experienced firsthand how small ideas can lead to meaningful results. Automating SQL Server deployments improved delivery speed by 86%, and the automation we developed saved more than 950 hours of manual effort each year.
+
+My goal is simple: share practical knowledge that helps others build better solutions, spend less time on repetitive tasks, and have a little fun along the way.
+
+You'll find the code for most of my posts on GitHub. Take it, experiment with it, make it your own, and let me know what you'd do differently.
+
+Never stop learning. Happy automating!
 
 ## Let's connect
 Find me on [LinkedIn](https://www.linkedin.com/in/troyault), browse my code on [GitHub](https://github.com/aultt), or visit [troyault.com](https://troyault.com).
