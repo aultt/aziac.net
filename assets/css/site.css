@@ -82,6 +82,8 @@
 .hm-text .hm-timeline li{position:relative;margin:0;padding:0 0 1.1rem 1.6rem}
 .hm-timeline li:last-child{padding-bottom:0}
 .hm-timeline li:before{content:"";position:absolute;left:-9px;top:.45em;width:15px;height:15px;border:3px solid #fff;border-radius:50%;background:var(--blue)}
+.hm-old{max-width:50rem;margin:1.8rem auto 0;padding:.9rem 1.2rem;border-left:5px solid #ffb638;border-radius:8px;background:#fff8ea;font-size:.95rem}
+.hm-old a{color:var(--blue);text-decoration:underline}
 .hm-author{display:flex;align-items:center;gap:1.2rem;max-width:50rem;margin:2.5rem auto 0;padding:1.3rem 1.5rem;border-radius:12px;background:#f4f8fc}
 .hm-author img{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover}
 .hm-author p{font-size:.95rem}

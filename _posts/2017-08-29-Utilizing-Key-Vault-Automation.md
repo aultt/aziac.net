@@ -2,6 +2,7 @@
 title: "Utilizing Key Vault for Automation"
 date: 2017-08-29T00:00:20-04:00
 excerpt: "Keep passwords out of your scripts. Create an Azure Key Vault with PowerShell, store your secrets and build a credential from them."
+older_note: "Microsoft has deprecated the AzureRM commands used here. Use the [Az module](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az) instead."
 categories:
   - blog
 tags:
