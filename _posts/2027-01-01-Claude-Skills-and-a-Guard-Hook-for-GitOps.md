@@ -24,7 +24,7 @@ Would you let an AI assistant work on your cluster? In my last post I gave mine 
 
 My answer is to split the work. Claude investigates, prepares the change and opens a pull request. I review it and merge it, and I approve anything that touches the live cluster.
 
-![Claude opens a pull request through the guard hook, a person merges it, and ArgoCD syncs the cluster](/assets/images/claudeskills-architecture.png)
+![Claude opens a pull request through the guard hook, a person merges it, and ArgoCD syncs the cluster](/assets/images/claudeskills-architecture.png){: width="560"}
 
 Two things help me do that, and both are now [on GitHub](https://github.com/aultt/claude-gitops-skills) under the MIT license. The first is a set of 11 skills for Claude Code. The second is a hook that checks each shell command before Claude runs it. They come from my homelab, which runs k3s, ArgoCD, Vault and Gitea.
 
