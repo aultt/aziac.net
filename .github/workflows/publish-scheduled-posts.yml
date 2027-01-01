@@ -1,0 +1,34 @@
+# GitHub Pages leaves out a post whose date is in the future, and only looks again when it builds. This asks
+# for a build every morning, so a post that is already pushed appears on its own date.
+#
+# GitHub turns a schedule off after 60 days without a commit, and mails you. Turn it on again in the Actions tab.
+name: Publish scheduled posts
+on:
+  schedule:
+    - cron: "17 11 * * *"        # 06:17 in the winter and 07:17 in the summer, US Eastern
+  workflow_dispatch:
+permissions:
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Build the site and wait for it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .url)
+          echo "Asked for a build: $url"
+          for _ in $(seq 40); do
+            sleep 15
+            status=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .status)
+            echo "$status"
+            case $status in
+              built) exit 0 ;;
+              errored) gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .error.message; exit 1 ;;
+            esac
+          done
+          echo "The build did not finish in ten minutes." >&2
+          exit 1
